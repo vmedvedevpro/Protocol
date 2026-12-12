@@ -10,7 +10,7 @@
          site's address; change them with it if the repository is renamed.
          og.png (1280x640, also the repository's social preview) is a
          screenshot of this page in the light theme without the Download button
-         and the GitHub link. -->
+         and the footer links. -->
     <link rel="canonical" href="https://vmedvedevpro.github.io/Protocol/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Protocol">
@@ -50,10 +50,10 @@
         <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/ring-dark-still.png">
         <source media="(prefers-reduced-motion: reduce)" srcset="media/ring-light-still.png">
         <source media="(prefers-color-scheme: dark)" srcset="media/ring-dark.gif">
-        <img src="media/ring-light.gif" alt="" width="240" height="240">
+        <img class="ring" src="media/ring-light.gif" alt="" width="240" height="240">
     </picture>
     <h1>Protocol</h1>
-    <p>Records your calls, transcribes them on your computer, tells the speakers apart and writes a summary.</p>
+    <p>Records your calls, transcribes&nbsp;them on your computer, tells the speakers&nbsp;apart and writes a summary.</p>
     <!-- One block per system; the script shows the visitor's and hides the
          generic one, which is all a visitor without the script sees. Each
          button downloads the latest release's file by its fixed name, so a
@@ -78,7 +78,7 @@
             <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
             Download for Mac
         </a>
-        <p class="note">Apple Silicon required</p>
+        <p class="note">For Macs with Apple Silicon (M1 or newer)</p>
         <p class="note">If macOS won't open Protocol, click Open Anyway in System Settings, Privacy &amp; Security.</p>
     </div>
     <div class="get" data-os="linux" hidden>
@@ -96,6 +96,8 @@
     </div>
 </main>
 <footer>
+    <a href="about.html">About</a>
+    <a href="https://github.com/vmedvedevpro/Protocol/releases/latest">Downloads</a>
     <a href="https://github.com/vmedvedevpro/Protocol">GitHub</a>
 </footer>
 <script>

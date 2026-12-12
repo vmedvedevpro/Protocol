@@ -1,9 +1,10 @@
 name: Pages
 
-# Publishes site/, the one-page site, to GitHub Pages. site/ is plain files
-# with no build step; its ring GIFs and favicon are symlinks into docs/media/
-# and the app's icons, which upload-pages-artifact dereferences, so those
-# files are in the path filter too. Pages must be set to "GitHub Actions" in
+# Publishes site/, the landing page and its About pages, to GitHub Pages.
+# site/ is plain files with no build step; its ring GIFs, the README
+# screenshots and the favicon are symlinks into docs/media/ and the app's
+# icons, which upload-pages-artifact dereferences, so those files are in the
+# path filter too. Pages must be set to "GitHub Actions" in
 # the repository's settings once (WORKFLOWS_OVERVIEW.md).
 on:
   push:
@@ -11,6 +12,10 @@ on:
     paths:
       - 'site/**'
       - 'docs/media/ring-*.gif'
+      - 'docs/media/home-*.png'
+      - 'docs/media/meeting-summary-*.png'
+      - 'docs/media/live-transcript-*.gif'
+      - 'docs/media/search-to-line-*.gif'
       - 'frontend/src-tauri/icons/64x64.png'
       - '.github/workflows/pages.yml'
 

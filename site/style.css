@@ -60,7 +60,7 @@ main {
 /* The GIF is the ring on a square of near-`bg`; the radial fade lets the
    square's edge vanish into the page. 120 px is half the GIF's 240, so it
    stays sharp on a 2x screen. */
-img {
+.ring {
     display: block;
     width: 120px;
     height: 120px;
@@ -70,7 +70,7 @@ img {
 /* A phone's screen is 3x, where 120 px would stretch the GIF; 96 px keeps
    the stretch small and the ring in step with the smaller name. */
 @media (max-width: 600px) {
-    img {
+    .ring {
         width: 96px;
         height: 96px;
     }
@@ -100,6 +100,7 @@ p {
 footer {
     display: flex;
     justify-content: center;
+    gap: 4px;
     padding: 0 24px 24px;
 }
 
