@@ -1,5 +1,18 @@
 // Shared by every page of the site, loaded at the end of <body>.
 
+// The footer's language links (data-lang) remember the visitor's choice, so
+// the English landing page stops sending a Russian browser to ru/ once the
+// visitor picked English, and starts again once they pick Russian. The key
+// is namespaced: every Pages site of this account shares the origin, and so
+// its storage. Storage can be off (private windows); the links still work.
+document.querySelectorAll('a[data-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+        try {
+            localStorage.setItem('protocol.lang', link.dataset.lang);
+        } catch {}
+    });
+});
+
 // The landing pages' Download button: one .get block per system, and the
 // script shows the visitor's instead of the generic one. It runs right after
 // the markup it changes, so the generic button rarely shows first. An iPad

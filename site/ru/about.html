@@ -7,15 +7,16 @@
     <title>О Protocol</title>
     <meta name="description" content="Что умеет Protocol, как он хранит встречи локально и на чём он построен.">
     <!-- The absolute addresses change with the site's, as in index.html. -->
-    <link rel="canonical" href="https://vmedvedevpro.github.io/Protocol/about-ru.html">
+    <link rel="canonical" href="https://vmedvedevpro.github.io/Protocol/ru/about.html">
     <link rel="alternate" hreflang="en" href="https://vmedvedevpro.github.io/Protocol/about.html">
-    <link rel="alternate" hreflang="ru" href="https://vmedvedevpro.github.io/Protocol/about-ru.html">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="alternate" hreflang="ru" href="https://vmedvedevpro.github.io/Protocol/ru/about.html">
+    <link rel="alternate" hreflang="x-default" href="https://vmedvedevpro.github.io/Protocol/about.html">
+    <link rel="icon" type="image/png" href="../favicon.png">
     <!-- The text is mostly cyrillic, so its file is preloaded too. -->
-    <link rel="preload" href="fonts/geist-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="about.css">
+    <link rel="preload" href="../fonts/geist-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../about.css">
 </head>
 <body>
 <!-- about.html in Russian; a change there comes here. The app's interface
@@ -28,10 +29,10 @@
     <header>
         <a class="home" href="./">
             <picture>
-                <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/ring-dark-still.png">
-                <source media="(prefers-reduced-motion: reduce)" srcset="media/ring-light-still.png">
-                <source media="(prefers-color-scheme: dark)" srcset="media/ring-dark.gif">
-                <img class="ring" src="media/ring-light.gif" alt="" width="240" height="240">
+                <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="../media/ring-dark-still.png">
+                <source media="(prefers-reduced-motion: reduce)" srcset="../media/ring-light-still.png">
+                <source media="(prefers-color-scheme: dark)" srcset="../media/ring-dark.gif">
+                <img class="ring" src="../media/ring-light.gif" alt="" width="240" height="240">
             </picture>
             <h1>Protocol</h1>
         </a>
@@ -41,12 +42,12 @@
 
     <div class="shots">
         <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="media/home-dark.png">
-            <img src="media/home-light.png" alt="Главный экран: поиск, папки Acme Corp, Design Team и Weekly Standup, встречи по группам Today, Yesterday, This week и Earlier this month, а внизу кольцо с надписью Ready to record и кнопка Record" width="460" height="700">
+            <source media="(prefers-color-scheme: dark)" srcset="../media/home-dark.png">
+            <img src="../media/home-light.png" alt="Главный экран: поиск, папки Acme Corp, Design Team и Weekly Standup, встречи по группам Today, Yesterday, This week и Earlier this month, а внизу кольцо с надписью Ready to record и кнопка Record" width="460" height="700">
         </picture>
         <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="media/meeting-summary-dark.png">
-            <img src="media/meeting-summary-light.png" alt="Сохранённая встреча на вкладке Summary: краткий итог с решениями и задачами, под ним плеер записи" width="460" height="700">
+            <source media="(prefers-color-scheme: dark)" srcset="../media/meeting-summary-dark.png">
+            <img src="../media/meeting-summary-light.png" alt="Сохранённая встреча на вкладке Summary: краткий итог с решениями и задачами, под ним плеер записи" width="460" height="700">
         </picture>
     </div>
 
@@ -65,16 +66,16 @@
 
     <div class="shots">
         <picture>
-            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/live-transcript-dark-still.png">
-            <source media="(prefers-reduced-motion: reduce)" srcset="media/live-transcript-light-still.png">
-            <source media="(prefers-color-scheme: dark)" srcset="media/live-transcript-dark.gif">
-            <img src="media/live-transcript-light.gif" alt="На главном экране нажата кнопка Record; открывается запись, вкладка Transcript заполняется строка за строкой от You, Speaker 2 и Speaker 3, идёт таймер, и кольцо внизу движется в такт голосам" width="460" height="700" loading="lazy">
+            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="../media/live-transcript-dark-still.png">
+            <source media="(prefers-reduced-motion: reduce)" srcset="../media/live-transcript-light-still.png">
+            <source media="(prefers-color-scheme: dark)" srcset="../media/live-transcript-dark.gif">
+            <img src="../media/live-transcript-light.gif" alt="На главном экране нажата кнопка Record; открывается запись, вкладка Transcript заполняется строка за строкой от You, Speaker 2 и Speaker 3, идёт таймер, и кольцо внизу движется в такт голосам" width="460" height="700" loading="lazy">
         </picture>
         <picture>
-            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/search-to-line-dark-still.png">
-            <source media="(prefers-reduced-motion: reduce)" srcset="media/search-to-line-light-still.png">
-            <source media="(prefers-color-scheme: dark)" srcset="media/search-to-line-dark.gif">
-            <img src="media/search-to-line-light.gif" alt="Поиск (Ctrl K) по слову «retention» находит задачу, фразу из встречи и итог; выбранная фраза открывает расшифровку встречи на 35:29 с этой строкой, а плеер встаёт на то же время" width="460" height="700" loading="lazy">
+            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="../media/search-to-line-dark-still.png">
+            <source media="(prefers-reduced-motion: reduce)" srcset="../media/search-to-line-light-still.png">
+            <source media="(prefers-color-scheme: dark)" srcset="../media/search-to-line-dark.gif">
+            <img src="../media/search-to-line-light.gif" alt="Поиск (Ctrl K) по слову «retention» находит задачу, фразу из встречи и итог; выбранная фраза открывает расшифровку встречи на 35:29 с этой строкой, а плеер встаёт на то же время" width="460" height="700" loading="lazy">
         </picture>
     </div>
 
@@ -89,9 +90,10 @@
     </section>
 </main>
 <footer>
-    <a href="https://github.com/vmedvedevpro/Protocol/releases/latest">Загрузки</a>
+    <a href="https://github.com/vmedvedevpro/Protocol/releases/latest">Скачать</a>
     <a href="https://github.com/vmedvedevpro/Protocol">GitHub</a>
-    <a href="about.html" hreflang="en" lang="en">English</a>
+    <a href="../about.html" hreflang="en" lang="en" data-lang="en">English</a>
 </footer>
+<script src="../site.js"></script>
 </body>
 </html>

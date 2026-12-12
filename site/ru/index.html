@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Protocol: локальная запись и расшифровка встреч</title>
+    <meta name="description" content="Записывает звонки, локально расшифровывает их, различает собеседников и пишет краткий итог. Для Windows, macOS и Linux.">
+    <!-- index.html in Russian; a change there comes here. The link-preview
+         tags name the site's absolute address, as there; og.png is the
+         English page's screenshot, shared by both. Short words are tied to
+         their neighbour with &nbsp;, as Russian typesetting does. -->
+    <link rel="canonical" href="https://vmedvedevpro.github.io/Protocol/ru/">
+    <link rel="alternate" hreflang="en" href="https://vmedvedevpro.github.io/Protocol/">
+    <link rel="alternate" hreflang="ru" href="https://vmedvedevpro.github.io/Protocol/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://vmedvedevpro.github.io/Protocol/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Protocol">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Protocol: локальная запись и расшифровка встреч">
+    <meta property="og:description" content="Записывает звонки, локально расшифровывает их, различает собеседников и пишет краткий итог.">
+    <meta property="og:url" content="https://vmedvedevpro.github.io/Protocol/ru/">
+    <meta property="og:image" content="https://vmedvedevpro.github.io/Protocol/og.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Кольцо Protocol над названием и строкой о том, что он делает">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Protocol",
+        "description": "Записывает звонки, локально расшифровывает их, различает собеседников и пишет краткий итог.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "url": "https://vmedvedevpro.github.io/Protocol/ru/",
+        "downloadUrl": "https://github.com/vmedvedevpro/Protocol/releases/latest",
+        "image": "https://vmedvedevpro.github.io/Protocol/og.png"
+    }
+    </script>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preload" href="../fonts/geist-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+    <picture>
+        <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="../media/ring-dark-still.png">
+        <source media="(prefers-reduced-motion: reduce)" srcset="../media/ring-light-still.png">
+        <source media="(prefers-color-scheme: dark)" srcset="../media/ring-dark.gif">
+        <img class="ring" src="../media/ring-light.gif" alt="" width="240" height="240">
+    </picture>
+    <h1>Protocol</h1>
+    <p>Записывает звонки, локально расшифровывает&nbsp;их, различает собеседников и&nbsp;пишет краткий итог.</p>
+    <div class="get" data-os="other">
+        <a class="download" href="https://github.com/vmedvedevpro/Protocol/releases/latest">
+            <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+            Скачать
+        </a>
+    </div>
+    <div class="get" data-os="windows" hidden>
+        <a class="download" href="https://github.com/vmedvedevpro/Protocol/releases/latest/download/protocol-windows-x64-setup.exe">
+            <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+            Скачать для&nbsp;Windows
+        </a>
+        <p class="note">Если Windows сообщает, что защитила ваш компьютер, нажмите «Подробнее», затем «Выполнить&nbsp;в&nbsp;любом&nbsp;случае».</p>
+    </div>
+    <div class="get" data-os="mac" hidden>
+        <a class="download" href="https://github.com/vmedvedevpro/Protocol/releases/latest/download/protocol-macos-arm64.dmg">
+            <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+            Скачать для&nbsp;Mac
+        </a>
+        <p class="note">Для&nbsp;Mac с&nbsp;Apple Silicon (M1 и&nbsp;новее)</p>
+        <p class="note">Если macOS не&nbsp;открывает Protocol: «Системные&nbsp;настройки» →&nbsp;«Конфиденциальность&nbsp;и&nbsp;безопасность» →&nbsp;«Все&nbsp;равно&nbsp;открыть».</p>
+    </div>
+    <div class="get" data-os="linux" hidden>
+        <a class="download" href="https://github.com/vmedvedevpro/Protocol/releases/latest/download/protocol-linux-x86_64.AppImage">
+            <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+            Скачать AppImage
+        </a>
+        <p class="note">Или <a id="deb" href="https://github.com/vmedvedevpro/Protocol/releases/latest">deb-пакет</a> для&nbsp;Ubuntu и&nbsp;Debian</p>
+    </div>
+    <div class="get" data-os="mobile" hidden>
+        <p class="note">Protocol работает на&nbsp;компьютере: откройте эту страницу на&nbsp;Windows, macOS или&nbsp;Linux.</p>
+    </div>
+</main>
+<footer>
+    <a href="about.html">Что&nbsp;это</a>
+    <a href="https://github.com/vmedvedevpro/Protocol/releases/latest">Скачать</a>
+    <a href="https://github.com/vmedvedevpro/Protocol">GitHub</a>
+    <a href="../" hreflang="en" lang="en" data-lang="en">English</a>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>
