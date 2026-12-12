@@ -1,8 +1,13 @@
 name: PR frontend checks
 on:
   pull_request:
+  # A pull request was checked before its merge; a push to main runs again for
+  # direct commits, except those to the site alone, which pages.yml tests and
+  # publishes (#267).
   push:
     branches: [main]
+    paths-ignore:
+      - 'site/**'
   # release.yml runs the same checks before it builds anything.
   workflow_call:
 permissions:
