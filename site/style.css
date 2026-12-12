@@ -4,14 +4,27 @@
  * its token.
  */
 
-/* Geist ships with the app as @fontsource-variable/geist 5.3.0; this is its
-   latin, normal-style file. The licence is fonts/LICENSE. */
+/* Geist ships with the app as @fontsource-variable/geist 5.3.0; these are
+   its latin and cyrillic normal-style files with the package's unicode
+   ranges, so a browser loads the cyrillic one only on a page that shows
+   cyrillic text: about-ru.html, and about.html for its Русский link. The
+   licence is fonts/LICENSE. */
 @font-face {
     font-family: 'Geist Variable';
     font-style: normal;
     font-display: swap;
     font-weight: 100 900;
     src: url(fonts/geist-latin-wght-normal.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Geist Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(fonts/geist-cyrillic-wght-normal.woff2) format('woff2-variations');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 :root {
