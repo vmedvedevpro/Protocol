@@ -64,7 +64,7 @@ draft; until then the release notes say the macOS download follows.
 
 The site's Download button links to the Windows installer, the dmg and the
 AppImage by these names through `/releases/latest/download/`; renaming one
-needs the same change in `site/index.html`, which
+needs the same change in `site/index.html` and `site/ru/index.html`, which
 `scripts/release/test/site-links.test.mjs` checks. Until the macOS files join a
 published release, the button gives Mac visitors a missing file.
 
@@ -380,11 +380,12 @@ version. No other secrets are used.
 step, Geist from the app's own font package,
 and the app's tokens copied into `style.css` (it names its source). It shows
 the ring, the name, one sentence, a Download button and footer links to
-About, the latest release (Downloads) and GitHub. An
-inline script tells the visitor's system from the user agent and shows that
-system's block: a button that names the system and downloads its file from
-the latest release, and lines under it. Windows and macOS say how to get past the warning
-for an unsigned installer, and macOS that it needs Apple Silicon. Linux
+About, the latest release (Downloads), GitHub and the other language.
+`site.js`, shared by every page, tells the visitor's system from the user
+agent and shows that system's block: a button that names the system and
+downloads its file from the latest release, and lines under it. Windows and
+macOS say how to get past the warning for an unsigned installer, and macOS
+that it needs Apple Silicon. Linux
 downloads the AppImage and links the deb; the deb's name carries the version,
 so the script asks the GitHub API for the latest release's deb, the page's one
 request to another host, and the link opens the release page until it
@@ -397,12 +398,23 @@ Protocol does, who can get it, the screenshots, privacy, and credits and
 license, without the comparison with Actually Free and the build
 instructions; a README change that touches those parts goes there too. With
 reduced motion each README GIF shows its `*-still.png`, the GIF's last frame;
-retake them with the GIFs. `about-ru.html` is the same page in Russian, and the
-two link to each other; the landing page's About link opens the Russian one
-when the browser's language is Russian. `about.css` adds the reading column
-over `style.css`. `style.css` loads Geist's latin and cyrillic files by
-unicode range, so a page fetches the cyrillic one only when it shows cyrillic
-text: the Russian page, and the English one for its Русский link.
+retake them with the GIFs. `about.css` adds the reading column over
+`style.css`.
+
+`ru/` holds the same two pages in Russian, `ru/index.html` and
+`ru/about.html`; a change to an English page goes to its Russian one, and
+Russian text ties short words to their neighbour with `&nbsp;`. The English
+landing page sends a browser whose language is Russian to `ru/` from an
+inline script in `<head>`, before anything draws. The footers' language
+links carry `data-lang`, and `site.js` stores the choice in `localStorage`
+under `protocol.lang` (every Pages site of the account shares the origin), so
+a visitor who picked English stays on the English page and one who picked
+Russian goes back to `ru/`. `scripts/release/test/site-pages.test.mjs` checks
+that every relative link resolves, that the pages name each other as
+alternates, and that both landing pages offer the same downloads. `style.css` loads Geist's latin and cyrillic
+files by unicode range, so a page fetches the cyrillic one only when it shows
+cyrillic text: the Russian pages, and the English ones for their Русский
+link.
 
 The ring GIFs, the README screenshots and the favicon are symlinks into
 `docs/media/` and `frontend/src-tauri/icons/`; `upload-pages-artifact`
