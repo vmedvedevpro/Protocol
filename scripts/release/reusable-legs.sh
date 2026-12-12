@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Prints `<leg>=<run id>` for each release leg (windows, macos, linux): the
-# newest push run of release.yml on main whose build of that leg succeeded
-# from the same inputs as $GITHUB_SHA and whose leg-<leg> artifact is not
-# expired, or `<leg>=` when there is none. release.yml then downloads that
-# artifact instead of building the leg again (#244), so a tag on a green main
-# commit builds only what that commit's dry run did not.
+# newest dry run of release.yml on main (started by hand since #267, or an
+# older push run) whose build of that leg succeeded from the same inputs as
+# $GITHUB_SHA and whose leg-<leg> artifact is not expired, or `<leg>=` when
+# there is none. release.yml then downloads that artifact instead of building
+# the leg again (#244), so a tag on a commit with a green dry run builds only
+# what that run did not.
 #
 # The same inputs: no change between the two commits outside the
 # documentation, CHANGELOG.md, release.yml and this script, and the same call
@@ -40,7 +41,8 @@ same_inputs() {
 
 # Reusing is only a shortcut: when GitHub does not answer, the leg is built,
 # with a warning (on stderr, which the runner reads too; stdout is the output).
-if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&event=push&per_page=50" \
+# Runs on main are dry runs only: a tag run's branch is its tag. Newest first.
+if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&per_page=50" \
   --jq '.workflow_runs[] | "\(.id) \(.head_sha)"'); then
   echo "::warning::Could not list the runs of release.yml; every leg is built" >&2
   runs=

@@ -4,29 +4,15 @@ name: Release
 # and creates a draft release from the Windows and Linux legs; the owner
 # publishes it by hand. macOS joins the same release when its leg finishes,
 # draft or published (#164): macOS runners are scarce and can take up to a day.
-# Pushes to main and manual runs are always dry runs: they build and check
-# everything, sign with a throwaway key and create no release. Pull requests
-# run only pr-checks.yml; a tag goes only on a commit whose main run is green
-# apart from its macOS jobs. See WORKFLOWS_OVERVIEW.md for the procedure.
+# Manual runs are always dry runs: they build and check everything, sign with
+# a throwaway key and create no release. Nothing builds on a push to main
+# (#267): before a tag, the owner starts a dry run on the commit by hand, and
+# the tag goes only on a commit whose dry run is green apart from its macOS
+# jobs. Pull requests run only pr-checks.yml. See WORKFLOWS_OVERVIEW.md for the
+# procedure.
 on:
   push:
     tags: ['v*']
-    branches: [main]
-    # GitHub applies no path filter to tag pushes, so this list only lets a
-    # push to main that changes only documentation or the site (site/ and its
-    # Pages workflow, which no build embeds) skip the dry run. CHANGELOG.md is
-    # not in it: the dry run's notes and latest.json come from it.
-    paths-ignore:
-      - 'docs/**'
-      - 'site/**'
-      - '.github/workflows/pages.yml'
-      - '**/README.md'
-      - 'AGENTS.md'
-      - 'ARCHITECTURE.md'
-      - 'PRIVACY_POLICY.md'
-      - 'LICENSE*'
-      - '.github/**/*.md'
-      - 'frontend/src-tauri/*.md'
   workflow_dispatch:
     inputs:
       version:
@@ -39,8 +25,8 @@ permissions:
 
 concurrency:
   # One run per tag, never cancelled. Dry runs are grouped by event and ref:
-  # a newer push to main cancels the older main run but not a manual run, and
-  # no dry run shares a group with a tag. A manual run on a tag ref is still a
+  # a newer manual run on a branch cancels the older one there, and no dry run
+  # shares a group with a tag. A manual run on a tag ref is still a
   # dry run: a tag run is a tag push, not any run on a tag ref.
   group: release-${{ github.event_name == 'push' && github.ref_type == 'tag' && github.ref || format('dry-run-{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: ${{ github.event_name != 'push' || github.ref_type != 'tag' }}
@@ -97,12 +83,13 @@ jobs:
     needs: validate
     uses: ./.github/workflows/pr-checks.yml
 
-  # A leg that a green push run on main already built from the same inputs is
+  # A leg that a green dry run on main already built from the same inputs is
   # not built again: the jobs below download that run's leg-* artifact
   # (scripts/release/reusable-legs.sh says what counts as the same inputs).
-  # So a tag on a green main commit builds only what its dry run did not. The
-  # provenance attested by draft and join-macos then names this run, which
-  # built nothing from other sources than the run it took the installers from.
+  # So a tag on a commit with a green dry run builds only what that run did
+  # not. The provenance attested by draft and join-macos then names this run,
+  # which built nothing from other sources than the run it took the
+  # installers from.
   reuse:
     needs: validate
     runs-on: ubuntu-24.04
@@ -119,7 +106,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Find the legs a main run already built
+      - name: Find the legs a dry run on main already built
         id: find
         env:
           GH_TOKEN: ${{ github.token }}

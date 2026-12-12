@@ -1,8 +1,8 @@
 # GitHub Actions workflows
 
-Protocol's CI runs the quick checks on every pull request and the full set on
-`main` after each merge, and builds releases. Releases are built here, never on
-a developer machine: one installer per platform, with checksums, updater
+Protocol's CI runs the quick checks on every pull request and push to `main`.
+It builds every platform only on a release tag or a manual run. Releases are
+built here, never on a developer machine: one installer per platform, with checksums, updater
 signatures and build-provenance attestations, in a **draft** release that the
 owner publishes by hand. The draft holds Windows and Linux; macOS joins the
 same release when its leg finishes, before or after the publish
@@ -11,14 +11,14 @@ or Apple certificate yet).
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `pr-checks.yml` | pull requests, pushes to `main`, called by `release.yml` | Frontend lint, Vitest, `tsc -b` and Vite build, Storybook build; release-script tests and the migration checksum table |
-| `release.yml` | tag `v*`; pushes to `main` and manual runs as **dry runs** | Validates, runs the checks, builds all three platforms, creates the draft from Windows and Linux and adds macOS when its leg finishes (tag), or the same as dry-run artifacts |
+| `pr-checks.yml` | pull requests, pushes to `main` that change more than `site/`, called by `release.yml` | Frontend lint, Vitest, `tsc -b` and Vite build, Storybook build; release-script tests and the migration checksum table |
+| `release.yml` | tag `v*`; manual runs as **dry runs** | Validates, runs the checks, builds all three platforms, creates the draft from Windows and Linux and adds macOS when its leg finishes (tag), or the same as dry-run artifacts |
 | `release-build-windows.yml` | called by `release.yml` | `windows-2022`: CPU + Vulkan installer, native tests, payload check, install/start/uninstall on the runner |
 | `release-build-macos.yml` | called by `release.yml` | `macos-15`: Apple Silicon DMG and updater bundle, native tests, bundle checks, two launches; nothing waits for it |
 | `release-build-linux.yml` | called by `release.yml` | `ubuntu-22.04`: AppImage and deb as two builds with Whisper on Vulkan (the deb uses the distribution's ffmpeg and depends on `libvulkan1`; the AppImage carries the player's GStreamer plugins), package checks, start under Xvfb; native tests do not block yet |
 | `updater-e2e.yml` | manual runs, before a release (macOS only with `-f macos=true`) | On each platform, an old build under a test identity updates itself to a new one from a localhost feed ([AUTO_UPDATE.md](../../docs/AUTO_UPDATE.md)); the macOS job gates no tag |
 | `release-published.yml` | release published | Downloads the public assets anonymously and checks checksums, `latest.json`, signatures and `/releases/latest`, for the platforms the release has by then |
-| `pages.yml` | pushes to `main` that change `site/`, the media it links or itself | Publishes `site/`, the one-page site, to GitHub Pages ([The site](#the-site)) |
+| `pages.yml` | pushes to `main` that change `site/`, the media it links or itself | Runs the site tests and publishes `site/`, the one-page site, to GitHub Pages ([The site](#the-site)) |
 
 Everything a job decides lives in tested scripts under `scripts/release/`
 (`node --test "scripts/release/test/*.test.mjs"`), so it can be run locally the
@@ -27,22 +27,18 @@ same way. The Windows build itself is `frontend/scripts/build-universal-windows.
 ## Pull requests and `main`
 
 A pull request runs only `pr-checks.yml` (1–3 minutes); no Rust is built or
-tested there. The push of each merge to `main` runs `pr-checks.yml`, the
+tested there. A push to `main` runs `pr-checks.yml` again, unless it changes
+only `site/` (which `pages.yml` publishes), and builds nothing (#267). The
 `release.yml` dry run (25–50 minutes; its legs run the native tests on every
-platform, blocking on Windows and macOS). `updater-e2e.yml` (20–45 minutes)
-runs only by hand, before a release (step 2 below).
-A push that changes only documentation (`docs/`, any `README.md`, `AGENTS.md`,
-`ARCHITECTURE.md`, `PRIVACY_POLICY.md`, `LICENSE*`, Markdown under `.github/`,
-`frontend/src-tauri/*.md`) or only the site (`site/`, `pages.yml`) runs only
-`pr-checks.yml`, plus `pages.yml` for the site. `CHANGELOG.md` is not on
-that list: the dry run's notes and `latest.json` come from it. A newer push to
-`main` cancels the older run of the same workflow; tag runs and manual runs are
-never cancelled by it.
+platform, blocking on Windows and macOS) and `updater-e2e.yml` (20–45 minutes)
+run only by hand, before a release (step 2 below), or to try a change on a
+branch.
 
 `main` has no branch protection, so a red run blocks nothing by itself. It
 means that commit is not released, and the fix goes in through a pull request
-like any other change. A pipeline or updater change is first exercised in full
-after it merges; to try it before, start the workflow on its branch by hand:
+like any other change. A change that only a native build can catch (a
+`cfg`-gated call, the pipeline, the updater) is first built in full by the
+next dry run; to try it before it merges, start the workflow on its branch:
 `gh workflow run release.yml --ref <branch>` or
 `gh workflow run updater-e2e.yml --ref <branch>`.
 
@@ -88,11 +84,17 @@ prereleases are invisible to them.
    confirms that `Cargo.lock` still matches. Review the section: it becomes the
    release notes and the text the updater shows. Merge the PR.
 
-2. **Wait for a green `main`, then tag that commit.** The merge starts
-   `pr-checks.yml` and the `release.yml` dry run on the merged commit; start
-   `updater-e2e.yml` on it by hand (`gh workflow run updater-e2e.yml -R
-   vmedvedevpro/Protocol --ref main`, right after the merge so it runs on that
-   commit). Tag only a commit on which every job of these three runs succeeded
+2. **Run the dry run and the updater test, then tag that commit.** The merge
+   starts `pr-checks.yml`; start the `release.yml` dry run and
+   `updater-e2e.yml` on the merged commit by hand, right after the merge so
+   both run on that commit:
+
+   ```powershell
+   gh workflow run release.yml -R vmedvedevpro/Protocol --ref main
+   gh workflow run updater-e2e.yml -R vmedvedevpro/Protocol --ref main
+   ```
+
+   Tag only a commit on which every job of these three runs succeeded
    **except the macOS ones**: `pr-checks.yml`; `validate`, `frontend-checks`,
    the Windows and Linux legs and `preview` of the dry run; the `windows` and
    `linux` jobs of `updater-e2e.yml`. The macOS jobs (`build-macos`,
@@ -105,7 +107,7 @@ prereleases are invisible to them.
    $sha = git rev-parse origin/main   # the release PR's merge commit
    gh run list -R vmedvedevpro/Protocol --commit $sha --json databaseId,workflowName,event,status,conclusion
    # For each run: every line must say success (draft and join-macos say skipped,
-   # and so does a leg taken from an earlier main run: see Reused legs).
+   # and so does a leg taken from an earlier dry run: see Reused legs).
    gh run view <databaseId> -R vmedvedevpro/Protocol --json jobs --jq '.jobs[] | select(.name | test("macos") | not) | "\(.conclusion) \(.name)"'
    ```
 
@@ -116,7 +118,8 @@ prereleases are invisible to them.
    macOS job that is red, waiting for a `macos-15` runner or cancelled for
    lack of one does not hold the tag; a red one is fixed in a follow-up pull
    request, and the tag run's own macOS leg is what has to pass (step 3). A
-   documentation-only commit starts no dry run and is never the one to tag.
+   site-only commit has no `pr-checks.yml` run; tag the release PR's merge
+   commit, not it.
 
    Never tag a commit whose message contains `[skip ci]`: GitHub skips the
    push of a tag on it too, so no release run starts (v1.0.0's first tag on
@@ -253,8 +256,8 @@ which the next run replaces).
   commit as below, which rebuilds every platform; once it is published, the
   tag stays, that version ships without macOS, and the next version brings
   the fix to macOS installs.
-- A failure that needs a fix: merge the fix to `main`, wait until that
-  commit's `main` runs are green (step 2), then move the tag to it and push it
+- A failure that needs a fix: merge the fix to `main`, run step 2 on that
+  commit until its runs are green, then move the tag to it and push it
   again; the new run starts on its own. Cancel the old tag run first if it is
   still going (it may be waiting for a macOS runner): runs of one tag share a
   concurrency group that is never cancelled, so the new run would wait behind
@@ -265,7 +268,7 @@ which the next run replaces).
   gh run cancel <databaseId> -R vmedvedevpro/Protocol   # each run listed
   git push origin :refs/tags/v0.3.0
   git fetch origin
-  $sha = git rev-parse origin/main   # the fix's merge commit, green on main
+  $sha = git rev-parse origin/main   # the fix's merge commit, its step 2 runs green
   git tag -f -a v0.3.0 $sha -m "Protocol 0.3.0"
   git push origin refs/tags/v0.3.0
   ```
@@ -283,8 +286,9 @@ still agree. It never reaches the `release` environment or the production key.
 Between releases a `main` dry run warns that its version is already
 published; that is expected.
 
-- Every push to `main` except a documentation-only one runs one automatically
-  (see [Pull requests and `main`](#pull-requests-and-main)).
+- `main`, by hand, before a release (step 2 of
+  [Releasing a version](#releasing-a-version)). Nothing starts one
+  automatically since #267.
 - Any branch, by hand, for example to try a pipeline change before it merges:
   `gh workflow run release.yml --ref <branch> [-f version=<the files' version>]`.
 
@@ -295,9 +299,10 @@ broken macOS build or merge shows as a red job without holding anything.
 
 ### Reused legs
 
-A run does not build a leg again when a push run on `main` already built it
-from the same inputs (#244). The `reuse` job runs
-`scripts/release/reusable-legs.sh`, which takes the newest such run whose
+A run does not build a leg again when a dry run on `main` (started by hand,
+or a push run from before #267) already built it from the same inputs (#244).
+The `reuse` job runs `scripts/release/reusable-legs.sh`, which takes the
+newest such run whose
 leg succeeded and whose `leg-*` artifact has not expired (14 days). The same
 inputs means no change between the two commits outside `docs/`, Markdown
 under `.github/`, `site/`, `AGENTS.md`, `ARCHITECTURE.md`, `CHANGELOG.md` and
@@ -306,7 +311,7 @@ under `.github/`, `site/`, `AGENTS.md`, `ARCHITECTURE.md`, `CHANGELOG.md` and
 `preview`, `draft`, `preview-macos` and `join-macos` download its artifact
 from that run. The `reuse` job's log names the run of each leg.
 
-So a tag on a green `main` commit builds only what that commit's dry run did
+So a tag on a commit with a green dry run builds only what that run did
 not, usually nothing but a macOS leg the dry run had no runner for, and the
 draft follows within minutes. The provenance that `draft` and `join-macos`
 attest names the tag run, which signed the installers the reused run built
