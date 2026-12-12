@@ -13,7 +13,7 @@ test('the landing page downloads the release assets by their current names', () 
   for (const name of [assets.windows[0], assets.macos[0], assets.linux[0]]) {
     assert.ok(page.includes(`https://github.com/${REPOSITORY}/releases/latest/download/${name}`), name);
   }
-  // The deb's name carries the version, so the page finds it by this suffix.
+  // The deb's name carries the version, so site.js finds it by this suffix.
   assert.ok(assets.linux[1].endsWith('_amd64.deb'));
-  assert.ok(page.includes(`'_amd64.deb'`));
+  assert.ok(readFileSync(join(repoRoot, 'site/site.js'), 'utf8').includes(`'_amd64.deb'`));
 });
