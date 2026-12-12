@@ -7,8 +7,8 @@
 /* Geist ships with the app as @fontsource-variable/geist 5.3.0; these are
    its latin and cyrillic normal-style files with the package's unicode
    ranges, so a browser loads the cyrillic one only on a page that shows
-   cyrillic text: about-ru.html, and about.html for its Русский link. The
-   licence is fonts/LICENSE. */
+   cyrillic text: the pages in ru/, and the English ones for their Русский
+   link. The licence is fonts/LICENSE. */
 @font-face {
     font-family: 'Geist Variable';
     font-style: normal;

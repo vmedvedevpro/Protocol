@@ -12,6 +12,9 @@
          screenshot of this page in the light theme without the Download button
          and the footer links. -->
     <link rel="canonical" href="https://vmedvedevpro.github.io/Protocol/">
+    <link rel="alternate" hreflang="en" href="https://vmedvedevpro.github.io/Protocol/">
+    <link rel="alternate" hreflang="ru" href="https://vmedvedevpro.github.io/Protocol/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://vmedvedevpro.github.io/Protocol/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Protocol">
     <meta property="og:title" content="Protocol: local meeting recorder and transcriber">
@@ -37,6 +40,16 @@
         "image": "https://vmedvedevpro.github.io/Protocol/og.png"
     }
     </script>
+    <!-- A Russian browser starts the move to ru/ before the body is read,
+         unless the visitor picked a language with the footer links (site.js
+         keeps it). Storage that is off leaves the visitor here: sending them
+         to ru/ would trap them, as their English link could not be saved. -->
+    <script>
+        try {
+            const lang = localStorage.getItem('protocol.lang') ?? (navigator.language.startsWith('ru') ? 'ru' : 'en');
+            if (lang === 'ru') location.replace('ru/');
+        } catch {}
+    </script>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
@@ -54,12 +67,14 @@
     </picture>
     <h1>Protocol</h1>
     <p>Records your calls, transcribes&nbsp;them on your computer, tells the speakers&nbsp;apart and writes a summary.</p>
-    <!-- One block per system; the script shows the visitor's and hides the
+    <!-- One block per system; site.js shows the visitor's and hides the
          generic one, which is all a visitor without the script sees. Each
          button downloads the latest release's file by its fixed name, so a
          new release needs no change here. The icon is Phosphor's
-         DownloadSimple, regular, as the app's. The installers carry no paid signature, so Windows and
-         macOS warn before the first start; the notes say how to go on. -->
+         DownloadSimple, regular, as the app's. The installers carry no paid
+         signature, so Windows and macOS warn before the first start; the
+         notes say how to go on. ru/index.html is this page in Russian; a
+         change here goes there. -->
     <div class="get" data-os="other">
         <a class="download" href="https://github.com/vmedvedevpro/Protocol/releases/latest">
             <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
@@ -71,7 +86,7 @@
             <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
             Download for Windows
         </a>
-        <p class="note">If Windows says it protected your PC, click More info, then Run anyway.</p>
+        <p class="note">If Windows says it protected your&nbsp;PC, click More&nbsp;info, then Run&nbsp;anyway.</p>
     </div>
     <div class="get" data-os="mac" hidden>
         <a class="download" href="https://github.com/vmedvedevpro/Protocol/releases/latest/download/protocol-macos-arm64.dmg">
@@ -79,16 +94,13 @@
             Download for Mac
         </a>
         <p class="note">For Macs with Apple Silicon (M1 or newer)</p>
-        <p class="note">If macOS won't open Protocol, click Open Anyway in System Settings, Privacy &amp; Security.</p>
+        <p class="note">If macOS won't open Protocol, click Open&nbsp;Anyway in System&nbsp;Settings, Privacy&nbsp;&amp;&nbsp;Security.</p>
     </div>
     <div class="get" data-os="linux" hidden>
         <a class="download" href="https://github.com/vmedvedevpro/Protocol/releases/latest/download/protocol-linux-x86_64.AppImage">
             <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
             Download AppImage
         </a>
-        <!-- The deb's name carries the version, so the script asks GitHub for
-             the latest release's deb; until it answers, or if it fails, the
-             link opens the release page. -->
         <p class="note">Or the <a id="deb" href="https://github.com/vmedvedevpro/Protocol/releases/latest">deb package</a> for Ubuntu and Debian</p>
     </div>
     <div class="get" data-os="mobile" hidden>
@@ -96,42 +108,11 @@
     </div>
 </main>
 <footer>
-    <a id="about" href="about.html">About</a>
+    <a href="about.html">About</a>
     <a href="https://github.com/vmedvedevpro/Protocol/releases/latest">Downloads</a>
     <a href="https://github.com/vmedvedevpro/Protocol">GitHub</a>
+    <a href="ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
 </footer>
-<script>
-    // Runs right after the markup it changes, so the generic button rarely
-    // shows first. An iPad asks for the desktop site and names itself
-    // Macintosh; touch gives it away. Android names Linux, so phones are
-    // checked first.
-    (() => {
-        // About opens in the browser's first language when it is Russian.
-        if (navigator.language.startsWith('ru')) {
-            document.getElementById('about').href = 'about-ru.html';
-        }
-
-        const ua = navigator.userAgent;
-        const ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
-        const os = /Android|iPhone|iPad|iPod/.test(ua) || ipad ? 'mobile'
-            : /Windows/.test(ua) ? 'windows'
-            : /Macintosh/.test(ua) ? 'mac'
-            : /Linux/.test(ua) && !/CrOS/.test(ua) ? 'linux'
-            : null;
-        const block = document.querySelector(`.get[data-os="${os}"]`);
-        if (!block) return;
-        block.hidden = false;
-        document.querySelector('.get[data-os="other"]').hidden = true;
-
-        if (os !== 'linux') return;
-        fetch('https://api.github.com/repos/vmedvedevpro/Protocol/releases/latest')
-            .then((response) => response.ok ? response.json() : null)
-            .then((release) => {
-                const deb = release?.assets.find((asset) => asset.name.endsWith('_amd64.deb'));
-                if (deb) document.getElementById('deb').href = deb.browser_download_url;
-            })
-            .catch(() => {});
-    })();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
