@@ -18,6 +18,7 @@
     /* colors.light */
     --bg: #FCFCFC;
     --text: #000000;
+    --soft: #262626;
     --muted: #525252;
 }
 
@@ -26,6 +27,7 @@
     :root {
         --bg: #0A0A0A;
         --text: #FFFFFF;
+        --soft: #D4D4D4;
         --muted: #A4A4A4;
     }
 }
@@ -101,12 +103,65 @@ footer {
     padding: 0 24px 24px;
 }
 
-/* The padding is the link's hit target, larger under a finger. */
-a {
-    padding: 8px 12px;
-    border-radius: 8px;
+/* The visitor's system's button and the lines under it. */
+.get {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 32px;
+}
+
+/* display above would otherwise win over the attribute. */
+.get[hidden] {
+    display: none;
+}
+
+/* The button is the page's one filled control, as Record is in the app:
+   `text` on `bg`, a step softer on hover. Larger than the app's 30 px
+   buttons to match the page's type. */
+.download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 24px 0 20px;
+    border-radius: 12px; /* radii.xl */
+    background: var(--text);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    /* motion.duration.fast, motion.easing.standard */
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+        transform 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The press scale is the app's SCALE_FROM; reduced motion keeps only the
+   colour change. */
+@media (prefers-reduced-motion: no-preference) {
+    .download:active {
+        transform: scale(0.96);
+    }
+}
+
+/* Wide enough for the longest note, the macOS one, to fit one desktop line.
+   The first line keeps its distance from the button, the next sit close. */
+.note {
+    max-width: 42em;
+    margin-top: 16px;
     font-size: 14px;
     line-height: 20px;
+    letter-spacing: 0;
+}
+
+.note + .note {
+    margin-top: 4px;
+}
+
+/* The deb link sits in a sentence and takes no padding; the footer link is
+   alone, and its padding is its hit target, larger under a finger. */
+.note a,
+footer a {
     color: var(--muted);
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -117,16 +172,28 @@ a {
         text-decoration-color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+footer a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
 @media (pointer: coarse) {
-    a {
+    footer a {
         padding: 12px 16px;
     }
 }
 
 /* Only where there is a pointer to hover with: a tap would leave the hover
-   colour stuck on the link. */
+   colour stuck. */
 @media (hover: hover) {
-    a:hover {
+    .download:hover {
+        background: var(--soft);
+    }
+
+    .note a:hover,
+    footer a:hover {
         color: var(--text);
         text-decoration-color: currentColor;
     }
