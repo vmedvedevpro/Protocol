@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>About Protocol</title>
+    <meta name="description" content="What Protocol does, how it keeps your meetings local, and what it is built on.">
+    <!-- The absolute addresses change with the site's, as in index.html. -->
+    <link rel="canonical" href="https://vmedvedevpro.github.io/Protocol/about.html">
+    <link rel="alternate" hreflang="en" href="https://vmedvedevpro.github.io/Protocol/about.html">
+    <link rel="alternate" hreflang="ru" href="https://vmedvedevpro.github.io/Protocol/about-ru.html">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+<!-- The README for people who do not read GitHub: what Protocol does,
+     the screenshots, privacy, credits and license, without the comparison
+     with Meetily – Actually Free and the build instructions.
+     The screenshots and GIFs are symlinks into docs/media/, as the ring is,
+     so retaking them for the README updates this page; with reduced motion
+     each GIF shows its *-still.png, the GIF's last frame, retaken with it.
+     about-ru.html is the same page in Russian; a change here goes there. -->
+<main class="about">
+    <header>
+        <a class="home" href="./">
+            <picture>
+                <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/ring-dark-still.png">
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/ring-light-still.png">
+                <source media="(prefers-color-scheme: dark)" srcset="media/ring-dark.gif">
+                <img class="ring" src="media/ring-light.gif" alt="" width="240" height="240">
+            </picture>
+            <h1>Protocol</h1>
+        </a>
+        <p class="lead">Records your calls, transcribes&nbsp;them locally, tells the speakers&nbsp;apart and writes a summary.</p>
+        <p class="lead-note">Free for Windows, macOS&nbsp;(Apple&nbsp;Silicon) and&nbsp;Linux. <a href="./">Download</a></p>
+    </header>
+
+    <div class="shots">
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/home-dark.png">
+            <img src="media/home-light.png" alt="Home: the search field, folder chips for Acme Corp, Design Team and Weekly Standup, meetings grouped under Today, Yesterday, This week and Earlier this month, and at the bottom the ring with Ready to record and the Record button" width="460" height="700">
+        </picture>
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/meeting-summary-dark.png">
+            <img src="media/meeting-summary-light.png" alt="A saved meeting on its Summary tab: the summary with its decisions and action items, above the recording's player" width="460" height="700">
+        </picture>
+    </div>
+
+    <section>
+        <h2>What it does</h2>
+        <ul>
+            <li>Records your microphone and system audio.</li>
+            <li>Transcribes in real time, then improves the transcript in the background after the meeting.</li>
+            <li>Tells the speakers apart.</li>
+            <li>Writes a summary.</li>
+            <li>Searches your meetings and transcripts.</li>
+            <li>Lets you connect your own AI agent.</li>
+            <li>Exports a meeting to PDF, Word, Markdown, TXT or JSON.</li>
+        </ul>
+    </section>
+
+    <div class="shots">
+        <picture>
+            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/live-transcript-dark-still.png">
+            <source media="(prefers-reduced-motion: reduce)" srcset="media/live-transcript-light-still.png">
+            <source media="(prefers-color-scheme: dark)" srcset="media/live-transcript-dark.gif">
+            <img src="media/live-transcript-light.gif" alt="Record is pressed on Home; the recording opens, its Transcript tab fills in line by line with You, Speaker 2 and Speaker 3, while the timer runs and the ring at the bottom moves with the voices" width="460" height="700" loading="lazy">
+        </picture>
+        <picture>
+            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/search-to-line-dark-still.png">
+            <source media="(prefers-reduced-motion: reduce)" srcset="media/search-to-line-light-still.png">
+            <source media="(prefers-color-scheme: dark)" srcset="media/search-to-line-dark.gif">
+            <img src="media/search-to-line-light.gif" alt="Ctrl K search for &quot;retention&quot; finds an action item, a line said in a meeting and a summary; choosing the line opens the meeting's transcript at 35:29 with that line highlighted and the player at the same time" width="460" height="700" loading="lazy">
+        </picture>
+    </div>
+
+    <section>
+        <h2>Privacy</h2>
+        <p>Everything runs and stays locally. Recordings, transcripts and summaries leave your computer only if you connect a cloud model or give an AI agent access to them. See the <a href="https://github.com/vmedvedevpro/Protocol/blob/main/PRIVACY_POLICY.md">privacy policy</a>.</p>
+    </section>
+
+    <section>
+        <h2>Credits and license</h2>
+        <p>Protocol is built on <a href="https://github.com/TylerBuza/Meetily-ActuallyFree">Meetily – Actually Free</a> by Tyler Buza and the original <a href="https://github.com/Zackriya-Solutions/meetily">Meetily</a> by Zackriya Solutions. Like them, it is free and open source under the <a href="https://github.com/vmedvedevpro/Protocol/blob/main/LICENSE.md">MIT license</a>.</p>
+    </section>
+</main>
+<footer>
+    <a href="https://github.com/vmedvedevpro/Protocol/releases/latest">Downloads</a>
+    <a href="https://github.com/vmedvedevpro/Protocol">GitHub</a>
+    <a href="about-ru.html" hreflang="ru" lang="ru">Русский</a>
+</footer>
+</body>
+</html>

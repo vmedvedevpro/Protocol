@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>О Protocol</title>
+    <meta name="description" content="Что умеет Protocol, как он хранит встречи локально и на чём он построен.">
+    <!-- The absolute addresses change with the site's, as in index.html. -->
+    <link rel="canonical" href="https://vmedvedevpro.github.io/Protocol/about-ru.html">
+    <link rel="alternate" hreflang="en" href="https://vmedvedevpro.github.io/Protocol/about.html">
+    <link rel="alternate" hreflang="ru" href="https://vmedvedevpro.github.io/Protocol/about-ru.html">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <!-- The text is mostly cyrillic, so its file is preloaded too. -->
+    <link rel="preload" href="fonts/geist-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+<!-- about.html in Russian; a change there comes here. The app's interface
+     is English, so the labels it shows (You, Today, Record) stay as they
+     are, in the text and in the alt texts. As Russian typesetting does,
+     short words are tied to their neighbour with &nbsp; (и&nbsp;пишет,
+     расшифровывает&nbsp;их), so no line ends on «в» or starts with «их»;
+     new text keeps that. -->
+<main class="about">
+    <header>
+        <a class="home" href="./">
+            <picture>
+                <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/ring-dark-still.png">
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/ring-light-still.png">
+                <source media="(prefers-color-scheme: dark)" srcset="media/ring-dark.gif">
+                <img class="ring" src="media/ring-light.gif" alt="" width="240" height="240">
+            </picture>
+            <h1>Protocol</h1>
+        </a>
+        <p class="lead">Записывает звонки, локально расшифровывает&nbsp;их, различает собеседников и&nbsp;пишет краткий итог.</p>
+        <p class="lead-note">Бесплатно для&nbsp;Windows, macOS&nbsp;(Apple&nbsp;Silicon) и&nbsp;Linux. <a href="./">Скачать</a></p>
+    </header>
+
+    <div class="shots">
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/home-dark.png">
+            <img src="media/home-light.png" alt="Главный экран: поиск, папки Acme Corp, Design Team и Weekly Standup, встречи по группам Today, Yesterday, This week и Earlier this month, а внизу кольцо с надписью Ready to record и кнопка Record" width="460" height="700">
+        </picture>
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/meeting-summary-dark.png">
+            <img src="media/meeting-summary-light.png" alt="Сохранённая встреча на вкладке Summary: краткий итог с решениями и задачами, под ним плеер записи" width="460" height="700">
+        </picture>
+    </div>
+
+    <section>
+        <h2>Что умеет</h2>
+        <ul>
+            <li>Записывает микрофон и&nbsp;системный звук.</li>
+            <li>Расшифровывает речь в&nbsp;реальном времени, улучшает расшифровку после встречи в&nbsp;фоне.</li>
+            <li>Различает собеседников.</li>
+            <li>Пишет краткий итог.</li>
+            <li>Ищет по&nbsp;встречам и&nbsp;расшифровкам.</li>
+            <li>Можно подключить своего ИИ-агента.</li>
+            <li>Экспортирует встречу в&nbsp;PDF, Word, Markdown, TXT или&nbsp;JSON.</li>
+        </ul>
+    </section>
+
+    <div class="shots">
+        <picture>
+            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/live-transcript-dark-still.png">
+            <source media="(prefers-reduced-motion: reduce)" srcset="media/live-transcript-light-still.png">
+            <source media="(prefers-color-scheme: dark)" srcset="media/live-transcript-dark.gif">
+            <img src="media/live-transcript-light.gif" alt="На главном экране нажата кнопка Record; открывается запись, вкладка Transcript заполняется строка за строкой от You, Speaker 2 и Speaker 3, идёт таймер, и кольцо внизу движется в такт голосам" width="460" height="700" loading="lazy">
+        </picture>
+        <picture>
+            <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/search-to-line-dark-still.png">
+            <source media="(prefers-reduced-motion: reduce)" srcset="media/search-to-line-light-still.png">
+            <source media="(prefers-color-scheme: dark)" srcset="media/search-to-line-dark.gif">
+            <img src="media/search-to-line-light.gif" alt="Поиск (Ctrl K) по слову «retention» находит задачу, фразу из встречи и итог; выбранная фраза открывает расшифровку встречи на 35:29 с этой строкой, а плеер встаёт на то же время" width="460" height="700" loading="lazy">
+        </picture>
+    </div>
+
+    <section>
+        <h2>Конфиденциальность</h2>
+        <p>Всё работает и&nbsp;хранится локально. Записи, расшифровки и&nbsp;итоги покидают компьютер, только если вы подключите облачную модель или&nbsp;дадите доступ ИИ-агенту. Подробнее&nbsp;— в&nbsp;<a href="https://github.com/vmedvedevpro/Protocol/blob/main/PRIVACY_POLICY.md" hreflang="en">политике конфиденциальности</a> (на&nbsp;английском).</p>
+    </section>
+
+    <section>
+        <h2>Авторы и&nbsp;лицензия</h2>
+        <p>Protocol построен на&nbsp;<a href="https://github.com/TylerBuza/Meetily-ActuallyFree">Meetily – Actually Free</a> от&nbsp;Tyler Buza и&nbsp;оригинальном <a href="https://github.com/Zackriya-Solutions/meetily">Meetily</a> от&nbsp;Zackriya Solutions. Как&nbsp;и&nbsp;они, Protocol бесплатный, а&nbsp;его код открыт по&nbsp;<a href="https://github.com/vmedvedevpro/Protocol/blob/main/LICENSE.md" hreflang="en">лицензии MIT</a>.</p>
+    </section>
+</main>
+<footer>
+    <a href="https://github.com/vmedvedevpro/Protocol/releases/latest">Загрузки</a>
+    <a href="https://github.com/vmedvedevpro/Protocol">GitHub</a>
+    <a href="about.html" hreflang="en" lang="en">English</a>
+</footer>
+</body>
+</html>
