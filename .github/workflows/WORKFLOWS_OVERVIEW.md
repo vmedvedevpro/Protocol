@@ -389,9 +389,8 @@ that it needs Apple Silicon. Linux
 downloads the AppImage and links the deb; the deb's name carries the version,
 so the script asks the GitHub API for the latest release's deb, the page's one
 request to another host, and the link opens the release page until it
-answers. A phone or tablet gets no button, only a line that Protocol runs on a
-computer. Without the script, or on a system it does not know, the button
-opens the latest release page.
+answers. A phone or tablet gets no button and no note. Without the script,
+or on a system it does not know, the button opens the latest release page.
 
 `about.html` is the README for visitors who do not read GitHub: what
 Protocol does, who can get it, the screenshots, privacy, and credits and

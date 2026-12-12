@@ -17,7 +17,8 @@ document.querySelectorAll('a[data-lang]').forEach((link) => {
 // script shows the visitor's instead of the generic one. It runs right after
 // the markup it changes, so the generic button rarely shows first. An iPad
 // asks for the desktop site and names itself Macintosh; touch gives it away.
-// Android names Linux, so phones are checked first.
+// Android names Linux, so phones are checked first. Protocol has no phone
+// app, so a phone or tablet gets no button at all.
 (() => {
     const generic = document.querySelector('.get[data-os="other"]');
     if (!generic) return;
@@ -29,6 +30,10 @@ document.querySelectorAll('a[data-lang]').forEach((link) => {
         : /Macintosh/.test(ua) ? 'mac'
         : /Linux/.test(ua) && !/CrOS/.test(ua) ? 'linux'
         : null;
+    if (os === 'mobile') {
+        generic.hidden = true;
+        return;
+    }
     const block = document.querySelector(`.get[data-os="${os}"]`);
     if (!block) return;
     block.hidden = false;
