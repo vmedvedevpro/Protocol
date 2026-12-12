@@ -375,11 +375,12 @@ version. No other secrets are used.
 
 ## The site
 
-`site/` is a one-page site served by GitHub Pages at
+`site/` is a landing page with an About page, served by GitHub Pages at
 `https://vmedvedevpro.github.io/Protocol/`: plain HTML and CSS with no build
 step, Geist from the app's own font package,
 and the app's tokens copied into `style.css` (it names its source). It shows
-the ring, the name, one sentence, a Download button and a GitHub link. An
+the ring, the name, one sentence, a Download button and footer links to
+About, the latest release (Downloads) and GitHub. An
 inline script tells the visitor's system from the user agent and shows that
 system's block: a button that names the system and downloads its file from
 the latest release, and lines under it. Windows and macOS say how to get past the warning
@@ -389,17 +390,31 @@ so the script asks the GitHub API for the latest release's deb, the page's one
 request to another host, and the link opens the release page until it
 answers. A phone or tablet gets no button, only a line that Protocol runs on a
 computer. Without the script, or on a system it does not know, the button
-opens the latest release page. The ring GIFs and the
-favicon are symlinks into `docs/media/` and `frontend/src-tauri/icons/`;
-`upload-pages-artifact` dereferences them, and `pages.yml`'s path filter lists
-those files so a new ring redeploys the site. With reduced motion the page
+opens the latest release page.
+
+`about.html` is the README for visitors who do not read GitHub: what
+Protocol does, who can get it, the screenshots, privacy, and credits and
+license, without the comparison with Actually Free and the build
+instructions; a README change that touches those parts goes there too. With
+reduced motion each README GIF shows its `*-still.png`, the GIF's last frame;
+retake them with the GIFs. `about-ru.html` is the same page in Russian, and the
+two link to each other; the landing page's About link opens the Russian one
+when the browser's language is Russian. `about.css` adds the reading column
+over `style.css`. `style.css` loads Geist's latin and cyrillic files by
+unicode range, so a page fetches the cyrillic one only when it shows cyrillic
+text: the Russian page, and the English one for its Русский link.
+
+The ring GIFs, the README screenshots and the favicon are symlinks into
+`docs/media/` and `frontend/src-tauri/icons/`; `upload-pages-artifact`
+dereferences them, and `pages.yml`'s path filter lists those files so a new
+ring or screenshot redeploys the site. With reduced motion the page
 shows `site/media/ring-*-still.png`, one frame of each GIF; retake them with
 the GIFs. Every path is relative, so a renamed repository keeps working; only
 the search and link-preview tags in `<head>` (canonical, Open Graph, JSON-LD)
 name the site's absolute address and change with it. `og.png` is the link
 preview and the repository's social preview, which the owner uploads by hand:
 a 1280x640 screenshot of the page in the light theme with reduced motion and
-the Download button and the GitHub link hidden.
+the Download button and the footer links hidden.
 To look at it locally, serve the folder: `python3 -m http.server -d site`.
 
 `pages.yml` runs only on a push to `main` that changes those paths, never on a
