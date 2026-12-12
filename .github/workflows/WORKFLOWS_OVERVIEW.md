@@ -62,6 +62,12 @@ after it merges; to try it before, start the workflow on its branch by hand:
 The three macOS files and the two darwin entries arrive together, after the
 draft; until then the release notes say the macOS download follows.
 
+The site's Download button links to the Windows installer, the dmg and the
+AppImage by these names through `/releases/latest/download/`; renaming one
+needs the same change in `site/index.html`, which
+`scripts/release/test/site-links.test.mjs` checks. Until the macOS files join a
+published release, the button gives Mac visitors a missing file.
+
 Installed apps read `https://github.com/vmedvedevpro/Protocol/releases/latest/download/latest.json`,
 which only ever resolves to the published release marked **Latest**: drafts and
 prereleases are invisible to them.
@@ -371,9 +377,19 @@ version. No other secrets are used.
 
 `site/` is a one-page site served by GitHub Pages at
 `https://vmedvedevpro.github.io/Protocol/`: plain HTML and CSS with no build
-step and no requests to other hosts, Geist from the app's own font package,
+step, Geist from the app's own font package,
 and the app's tokens copied into `style.css` (it names its source). It shows
-the ring, the name, one sentence and a GitHub link. The ring GIFs and the
+the ring, the name, one sentence, a Download button and a GitHub link. An
+inline script tells the visitor's system from the user agent and shows that
+system's block: a button that names the system and downloads its file from
+the latest release, and lines under it. Windows and macOS say how to get past the warning
+for an unsigned installer, and macOS that it needs Apple Silicon. Linux
+downloads the AppImage and links the deb; the deb's name carries the version,
+so the script asks the GitHub API for the latest release's deb, the page's one
+request to another host, and the link opens the release page until it
+answers. A phone or tablet gets no button, only a line that Protocol runs on a
+computer. Without the script, or on a system it does not know, the button
+opens the latest release page. The ring GIFs and the
 favicon are symlinks into `docs/media/` and `frontend/src-tauri/icons/`;
 `upload-pages-artifact` dereferences them, and `pages.yml`'s path filter lists
 those files so a new ring redeploys the site. With reduced motion the page
@@ -383,7 +399,7 @@ the search and link-preview tags in `<head>` (canonical, Open Graph, JSON-LD)
 name the site's absolute address and change with it. `og.png` is the link
 preview and the repository's social preview, which the owner uploads by hand:
 a 1280x640 screenshot of the page in the light theme with reduced motion and
-the GitHub link hidden.
+the Download button and the GitHub link hidden.
 To look at it locally, serve the folder: `python3 -m http.server -d site`.
 
 `pages.yml` runs only on a push to `main` that changes those paths, never on a
